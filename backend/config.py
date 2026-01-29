@@ -16,7 +16,7 @@ class Config:
     # API
     API_HOST = os.getenv("API_HOST", "0.0.0.0")
     API_PORT = int(os.getenv("API_PORT", 5000))
-    DEBUG = os.getenv("DEBUG", "True") == "True"
+    DEBUG = os.getenv("DEBUG", "False") == "True"  # Desabilitado por padrão
     
     # Segurança
     SECRET_KEY = os.getenv("SECRET_KEY", "dev-secret-key-change-in-production")

@@ -132,8 +132,64 @@ async function verExcursao(id) {
  * Editar excursão
  */
 async function editarExcursao(id) {
-    console.log('Editar excursão:', id);
-    // TODO: Abrir modal com formulário de edição
+    try {
+        // Carregar dados da excursão
+        const excursao = await apiRequest(`/excursoes/${id}`);
+        
+        console.log('Dados da excursão carregados:', excursao);
+        
+        // Abrir modal primeiro
+        abrirModalExcursao();
+        
+        // Aguardar um pouco para o modal abrir
+        await new Promise(resolve => setTimeout(resolve, 100));
+        
+        // Preencher formulário com os campos que existem
+        document.getElementById('excursao-id').value = excursao.id;
+        document.getElementById('nome').value = excursao.nome || '';
+        document.getElementById('destino').value = excursao.destino || '';
+        document.getElementById('data-inicio').value = excursao.data_inicio || '';
+        document.getElementById('data-fim').value = excursao.data_fim || '';
+        document.getElementById('minimo-pessoas').value = excursao.minimo_pessoas || 20;
+        
+        // Preencher lucro por pessoa se existir
+        const lucroInput = document.getElementById('excursao-lucro');
+        if (lucroInput && excursao.lucro_por_pessoa) {
+            lucroInput.value = excursao.lucro_por_pessoa;
+        }
+        
+        // Mudar título do modal
+        document.querySelector('#modal-excursao .modal-header h2').textContent = 'Editar Excursão';
+        
+        // Limpar custos atuais
+        document.getElementById('custos-cliente-list').innerHTML = '';
+        document.getElementById('custos-abrangentes-list').innerHTML = '';
+        custoClienteCounter = 0;
+        custoAbrangenteCounter = 0;
+        
+        // Adicionar custo total por cliente se existir
+        if (excursao.custos_por_cliente && excursao.custos_por_cliente > 0) {
+            adicionarCustoCliente('Custos por Cliente', excursao.custos_por_cliente);
+        } else {
+            // Adicionar custos padrão se não houver
+            adicionarCustoCliente('Ingresso', 50.00);
+        }
+        
+        // Adicionar custos abrangentes se existir
+        if (excursao.custos_abrangentes && excursao.custos_abrangentes > 0) {
+            adicionarCustoAbrangente('Custos Abrangentes', excursao.custos_abrangentes);
+        } else {
+            // Adicionar custos padrão se não houver
+            adicionarCustoAbrangente('Transporte (Ônibus)', 1500.00);
+        }
+        
+        // Recalcular custos
+        calcularCustoMedio();
+        
+    } catch (error) {
+        console.error('Erro ao carregar excursão:', error);
+        showError('Erro ao carregar dados da excursão');
+    }
 }
 
 /**

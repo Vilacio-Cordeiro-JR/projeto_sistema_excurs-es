@@ -11,10 +11,14 @@ ENV/
 dist/
 build/
 
-# Banco de dados
+# Banco de dados (dados reais - NÃO COMMITAR)
+lemetur.db
 *.db
 *.sqlite
 *.sqlite3
+
+# Banco de dados de exemplo (pode commitar)
+!lemetur.example.db
 
 # Ambiente
 .env

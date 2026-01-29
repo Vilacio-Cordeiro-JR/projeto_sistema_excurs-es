@@ -12,6 +12,10 @@ function abrirModalExcursao() {
     const modal = document.getElementById('modal-excursao');
     modal.classList.add('active');
     document.getElementById('form-excursao').reset();
+    document.getElementById('excursao-id').value = ''; // Limpar ID
+    
+    // Resetar título
+    document.querySelector('#modal-excursao .modal-header h2').textContent = 'Cadastrar Nova Excursão';
     
     // Resetar contadores
     custoClienteCounter = 0;
@@ -160,6 +164,7 @@ async function salvarExcursao(event) {
     event.preventDefault();
     
     const form = event.target;
+    const excursaoId = document.getElementById('excursao-id').value;
     
     // Coletar dados básicos
     const nome = form.nome.value;
@@ -213,17 +218,33 @@ async function salvarExcursao(event) {
         custos_abrangentes: custosAbrangentes,
         total_custos_cliente: totalCustosCliente,
         total_custos_abrangentes: totalCustosAbrangentes,
-        preco_final: precoFinal
+        preco_final: precoFinal,
+        preco_medio_pessoa: precoFinal,
+        custos_por_cliente: totalCustosCliente,
+        vagas_total: 50,
+        status: 'planejada'
     };
     
     try {
-        clearCache('/excursoes'); // Limpar cache antes de criar
-        const response = await apiRequest('/excursoes', {
-            method: 'POST',
-            body: JSON.stringify(excursaoData)
-        });
+        clearCache('/excursoes'); // Limpar cache
         
-        showSuccess(`Excursão "${nome}" criada com sucesso!`);
+        let response;
+        if (excursaoId) {
+            // Atualizar excursão existente
+            response = await apiRequest(`/excursoes/${excursaoId}`, {
+                method: 'PUT',
+                body: JSON.stringify(excursaoData)
+            });
+            showSuccess(`Excursão "${nome}" atualizada com sucesso!`);
+        } else {
+            // Criar nova excursão
+            response = await apiRequest('/excursoes', {
+                method: 'POST',
+                body: JSON.stringify(excursaoData)
+            });
+            showSuccess(`Excursão "${nome}" criada com sucesso!`);
+        }
+        
         fecharModalExcursao();
         
         // Recarregar lista de excursões
@@ -231,15 +252,17 @@ async function salvarExcursao(event) {
             loadExcursoes();
         }
         
-        // Abrir tela de gerenciamento
-        setTimeout(() => {
-            if (typeof abrirGerenciamentoExcursao === 'function') {
-                abrirGerenciamentoExcursao(response.id);
-            }
-        }, 500);
+        // Abrir tela de gerenciamento se for criação
+        if (!excursaoId && response.id) {
+            setTimeout(() => {
+                if (typeof abrirGerenciamentoExcursao === 'function') {
+                    abrirGerenciamentoExcursao(response.id);
+                }
+            }, 500);
+        }
     } catch (error) {
         console.error('Erro ao salvar excursão:', error);
-        showError('Erro ao criar excursão. Verifique os dados e tente novamente.');
+        showError(excursaoId ? 'Erro ao atualizar excursão.' : 'Erro ao criar excursão.');
     }
 }
 

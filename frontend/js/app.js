@@ -2,8 +2,6 @@
  * Aplicação principal - Lemetur
  */
 
-const API_BASE_URL = 'http://localhost:5000/api';
-
 // Navegação entre páginas
 document.addEventListener('DOMContentLoaded', function() {
     // Configurar navegação
@@ -64,9 +62,16 @@ function showPage(pageName) {
  */
 async function loadDashboard() {
     try {
+        // Verificar se estamos na página do dashboard
+        const totalClientesEl = document.getElementById('total-clientes');
+        if (!totalClientesEl) {
+            // Não estamos na página do dashboard, não fazer nada
+            return;
+        }
+        
         // Aqui você fará chamadas à API para obter estatísticas
         // Por enquanto, valores de exemplo
-        document.getElementById('total-clientes').textContent = '0';
+        totalClientesEl.textContent = '0';
         document.getElementById('excursoes-ativas').textContent = '0';
         document.getElementById('vagas-disponiveis').textContent = '0';
         document.getElementById('receita-mensal').textContent = 'R$ 0,00';
@@ -74,7 +79,6 @@ async function loadDashboard() {
         console.log('Dashboard carregado');
     } catch (error) {
         console.error('Erro ao carregar dashboard:', error);
-        showError('Erro ao carregar dashboard');
     }
 }
 

@@ -45,36 +45,37 @@
                 <span class="close" onclick="fecharModalExcursao()">&times;</span>
             </div>
             <form id="form-excursao" onsubmit="salvarExcursao(event)">
+                <input type="hidden" id="excursao-id" value="">
                 <h3 class="section-title">Informações Básicas</h3>
                 
                 <div class="form-row">
                     <div class="form-group">
-                        <label for="excursao-nome">Nome da Excursão *</label>
-                        <input type="text" id="excursao-nome" name="nome" required placeholder="Ex: Excursão Holambra - Abril 2026">
+                        <label for="nome">Nome da Excursão *</label>
+                        <input type="text" id="nome" name="nome" required placeholder="Ex: Excursão Holambra - Abril 2026">
                     </div>
 
                     <div class="form-group">
-                        <label for="excursao-destino">Destino *</label>
-                        <input type="text" id="excursao-destino" name="destino" required placeholder="Ex: Holambra, SP">
-                    </div>
-                </div>
-
-                <div class="form-row">
-                    <div class="form-group">
-                        <label for="excursao-data-inicio">Data de Início *</label>
-                        <input type="date" id="excursao-data-inicio" name="data_inicio" required>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="excursao-data-fim">Data de Término *</label>
-                        <input type="date" id="excursao-data-fim" name="data_fim" required>
+                        <label for="destino">Destino *</label>
+                        <input type="text" id="destino" name="destino" required placeholder="Ex: Holambra, SP">
                     </div>
                 </div>
 
                 <div class="form-row">
                     <div class="form-group">
-                        <label for="excursao-minimo">Quantidade Mínima de Pessoas *</label>
-                        <input type="number" id="excursao-minimo" name="minimo_pessoas" required min="1" value="20" onchange="calcularCustoMedio()">
+                        <label for="data-inicio">Data de Início *</label>
+                        <input type="date" id="data-inicio" name="data_inicio" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="data-fim">Data de Término *</label>
+                        <input type="date" id="data-fim" name="data_fim" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="minimo-pessoas">Quantidade Mínima de Pessoas *</label>
+                        <input type="number" id="minimo-pessoas" name="minimo_pessoas" required min="1" value="20" onchange="calcularCustoMedio()">
                     </div>
 
                     <div class="form-group">

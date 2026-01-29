@@ -269,26 +269,38 @@ def listar_excursoes():
     try:
         excursoes = db.query(Excursao).all()
         
-        return jsonify([{
-            'id': e.id,
-            'padrao_id': e.padrao_id,
-            'nome': e.nome,
-            'destino': e.destino,
-            'data_inicio': e.data_inicio.isoformat() if e.data_inicio else None,
-            'data_fim': e.data_fim.isoformat() if e.data_fim else None,
-            'vagas_total': e.vagas_total,
-            'vagas_ocupadas': e.vagas_ocupadas,
-            'preco_medio_pessoa': float(e.preco_medio_pessoa) if e.preco_medio_pessoa else None,
-            'custos_por_cliente': float(e.custos_por_cliente) if e.custos_por_cliente else None,
-            'custos_abrangentes': float(e.custos_abrangentes) if e.custos_abrangentes else None,
-            'lucro_por_pessoa': float(e.lucro_por_pessoa) if e.lucro_por_pessoa else None,
-            'minimo_pessoas': e.minimo_pessoas,
-            'status': e.status,
-            'ponto_encontro': e.ponto_encontro,
-            'hora_saida': e.hora_saida,
-            'observacoes': e.observacoes
-        } for e in excursoes])
+        resultado = []
+        for e in excursoes:
+            try:
+                excursao_dict = {
+                    'id': e.id,
+                    'padrao_id': e.padrao_id,
+                    'nome': e.nome,
+                    'destino': e.destino,
+                    'data_inicio': e.data_inicio.isoformat() if e.data_inicio else None,
+                    'data_fim': e.data_fim.isoformat() if e.data_fim else None,
+                    'vagas_total': e.vagas_total,
+                    'vagas_ocupadas': e.vagas_ocupadas,
+                    'preco_medio_pessoa': float(e.preco_medio_pessoa) if e.preco_medio_pessoa is not None else 0.0,
+                    'custos_por_cliente': float(e.custos_por_cliente) if e.custos_por_cliente is not None else 0.0,
+                    'custos_abrangentes': float(e.custos_abrangentes) if e.custos_abrangentes is not None else 0.0,
+                    'lucro_por_pessoa': float(e.lucro_por_pessoa) if e.lucro_por_pessoa is not None else 0.0,
+                    'minimo_pessoas': e.minimo_pessoas,
+                    'status': e.status,
+                    'ponto_encontro': e.ponto_encontro,
+                    'hora_saida': e.hora_saida,
+                    'observacoes': e.observacoes
+                }
+                resultado.append(excursao_dict)
+            except Exception as e_item:
+                print(f"Erro ao serializar excursão {e.id}: {e_item}")
+                continue
+        
+        return jsonify(resultado)
     except Exception as e:
+        print(f"Erro ao listar excursões: {e}")
+        import traceback
+        traceback.print_exc()
         return jsonify({'error': str(e)}), 500
     finally:
         db.close()
@@ -415,6 +427,66 @@ def buscar_excursao(id):
             'participantes': participantes
         })
     except Exception as e:
+        return jsonify({'error': str(e)}), 500
+    finally:
+        db.close()
+
+
+@app.route('/api/excursoes/<int:id>', methods=['PUT'])
+def atualizar_excursao(id):
+    """Atualizar excursão"""
+    db = SessionLocal()
+    try:
+        excursao = db.query(Excursao).filter(Excursao.id == id).first()
+        
+        if not excursao:
+            return jsonify({'error': 'Excursão não encontrada'}), 404
+        
+        dados = request.json
+        
+        # Atualizar campos
+        if 'nome' in dados:
+            excursao.nome = dados['nome']
+        if 'destino' in dados:
+            excursao.destino = dados['destino']
+        if 'data_inicio' in dados:
+            excursao.data_inicio = datetime.strptime(dados['data_inicio'], '%Y-%m-%d').date()
+        if 'data_fim' in dados:
+            excursao.data_fim = datetime.strptime(dados['data_fim'], '%Y-%m-%d').date()
+        if 'vagas_total' in dados:
+            excursao.vagas_total = dados['vagas_total']
+        if 'preco_medio_pessoa' in dados:
+            excursao.preco_medio_pessoa = dados['preco_medio_pessoa']
+            excursao.preco = dados['preco_medio_pessoa']  # Compatibilidade
+        if 'custos_por_cliente' in dados:
+            excursao.custos_por_cliente = dados['custos_por_cliente']
+        if 'custos_abrangentes' in dados:
+            excursao.custos_abrangentes = dados['custos_abrangentes']
+        if 'lucro_por_pessoa' in dados:
+            excursao.lucro_por_pessoa = dados['lucro_por_pessoa']
+        if 'minimo_pessoas' in dados:
+            excursao.minimo_pessoas = dados['minimo_pessoas']
+        if 'status' in dados:
+            excursao.status = dados['status']
+        if 'ponto_encontro' in dados:
+            excursao.ponto_encontro = dados['ponto_encontro']
+        if 'hora_saida' in dados:
+            excursao.hora_saida = dados['hora_saida']
+        if 'observacoes' in dados:
+            excursao.observacoes = dados['observacoes']
+        
+        db.commit()
+        db.refresh(excursao)
+        
+        return jsonify({
+            'id': excursao.id,
+            'message': 'Excursão atualizada com sucesso'
+        })
+    except Exception as e:
+        db.rollback()
+        print(f"Erro ao atualizar excursão: {e}")
+        import traceback
+        traceback.print_exc()
         return jsonify({'error': str(e)}), 500
     finally:
         db.close()

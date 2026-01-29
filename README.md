@@ -31,22 +31,69 @@ projeto base de dados/
 │   ├── js/             # Scripts
 │   └── index.html      # Página principal
 ├── docs/               # Documentação
+├── INICIAR.bat         # Script de inicialização (Windows)
 └── requirements.txt    # Dependências
 ```
 
-## ⚙️ Instalação
+## 🔒 Segurança e Privacidade
 
-### 1. Clonar/baixar o projeto
+**IMPORTANTE**: Este repositório está configurado para proteger dados pessoais:
 
-### 2. Instalar dependências Python
+- ✅ `lemetur.db` (banco real com dados) é **ignorado** pelo Git
+- ✅ `lemetur.example.db` contém apenas dados fictícios para demonstração
+- ✅ `.env` e arquivos sensíveis são ignorados
+- ✅ Use `create_example_db.py` para recriar o banco de exemplo
 
+**Nunca commite dados pessoais reais!**
+
+## ⚙️ Instalação e Execução
+
+### Método Rápido (Windows)
+
+1. Dê duplo clique em `INICIAR.bat`
+2. O sistema irá:
+   - Verificar Python
+   - Criar ambiente virtual automaticamente
+   - Instalar dependências
+   - Iniciar o backend
+   - Abrir o frontend no navegador
+
+### Método Manual
+
+1. **Criar ambiente virtual**
+```bash
+python -m venv venv
+```
+
+2. **Ativar ambiente virtual**
+```bash
+# Windows
+venv\Scripts\activate
+
+# Linux/Mac
+source venv/bin/activate
+```
+
+3. **Instalar dependências**
 ```bash
 pip install -r requirements.txt
 ```
 
-### 3. Configurar variáveis de ambiente
+4. **Inicializar banco de dados**
+```bash
+python init_db.py
+# OU criar banco de exemplo
+python create_example_db.py
+```
 
-Copie o arquivo `.env.example` para `.env` e ajuste as configurações:
+5. **Iniciar backend**
+```bash
+cd backend
+python app.py
+```
+
+6. **Abrir frontend**
+Abra o arquivo `frontend/index.html` no navegador
 
 ```bash
 cp .env.example .env
