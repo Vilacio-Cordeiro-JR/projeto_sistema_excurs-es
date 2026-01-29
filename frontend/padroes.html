@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Padrões de Excursões - Lemetur</title>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Lemetur</h1>
+            <nav>
+                <a href="index.html">Dashboard</a>
+                <a href="clientes.html">Clientes</a>
+                <a href="excursoes.html">Excursões</a>
+                <a href="padroes.html" class="active">Padrões</a>
+                <a href="relatorios.html">Relatórios</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section id="padroes">
+            <h2>Padrões de Excursões</h2>
+            <button class="btn btn-primary" id="btn-novo-padrao">+ Novo Padrão</button>
+            <div id="lista-padroes">
+                <p class="loading">Carregando padrões...</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Lemetur</p>
+        </div>
+    </footer>
+
+    <script src="js/common.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/excursoes.js"></script>
+</body>
+</html>

@@ -1,0 +1,349 @@
+/* ===================================
+   PAGES.CSS - Estilos específicos de páginas
+   =================================== */
+
+/* Dashboard Stats */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+}
+
+.stat-card {
+    background-color: var(--card-background);
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    border-left: 4px solid var(--primary-color);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.stat-card h3 {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+}
+
+.stat-number {
+    font-size: 2rem;
+    font-weight: bold;
+    color: var(--primary-color);
+    margin: 0;
+}
+
+/* Excursões em Aberto Grid */
+.excursoes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+}
+
+.excursao-card {
+    background-color: var(--card-background);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 1.5rem;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.excursao-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.excursao-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 1rem;
+    gap: 1rem;
+}
+
+.excursao-header h3 {
+    margin: 0;
+    color: var(--text-primary);
+    font-size: 1.1rem;
+    flex: 1;
+}
+
+.status-planejada {
+    background-color: #fef3c7;
+    color: #92400e;
+}
+
+.status-confirmada {
+    background-color: #d1fae5;
+    color: #065f46;
+}
+
+.status-andamento {
+    background-color: #dbeafe;
+    color: #1e40af;
+}
+
+.excursao-info {
+    margin-bottom: 1rem;
+}
+
+.excursao-info p {
+    margin: 0.5rem 0;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+.excursao-info strong {
+    color: var(--text-primary);
+}
+
+.excursao-actions {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border-color);
+}
+
+/* Excursão Form - Sections */
+.section-title {
+    font-size: 1.2rem;
+    color: var(--primary-color);
+    margin-top: 2rem;
+    margin-bottom: 0.5rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid var(--primary-color);
+}
+
+.section-subtitle {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+}
+
+/* Custo Item */
+.custo-item {
+    display: grid;
+    grid-template-columns: 2fr 1fr auto;
+    gap: 1rem;
+    align-items: end;
+    margin-bottom: 1rem;
+    padding: 1rem;
+    background-color: var(--background-color);
+    border-radius: 6px;
+    border-left: 3px solid var(--primary-color);
+}
+
+.custo-item.custo-abrangente {
+    border-left-color: var(--warning-color);
+}
+
+.custo-item .form-group {
+    margin-bottom: 0;
+}
+
+/* Resumo de Custos */
+.custo-resumo {
+    margin-top: 2rem;
+    padding: 1.5rem;
+    background-color: var(--background-color);
+    border-radius: 8px;
+    border: 2px solid var(--primary-color);
+}
+
+.resumo-grid {
+    display: grid;
+    gap: 1rem;
+}
+
+.resumo-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem;
+    background-color: white;
+    border-radius: 6px;
+}
+
+.resumo-item span {
+    color: var(--text-secondary);
+}
+
+.resumo-item strong {
+    color: var(--primary-color);
+    font-size: 1.1rem;
+}
+
+.resumo-total {
+    background-color: var(--primary-color);
+    color: white;
+    font-size: 1.1rem;
+}
+
+.resumo-total span,
+.resumo-total strong {
+    color: white;
+}
+
+.resumo-total strong {
+    font-size: 1.3rem;
+}
+
+/* Gerenciamento de Excursão */
+.gerenciamento-content {
+    padding: 1.5rem;
+}
+
+.info-section {
+    background-color: var(--background-color);
+    padding: 1.5rem;
+    border-radius: 8px;
+    margin-bottom: 1.5rem;
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+}
+
+.info-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.info-label {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+.info-value {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: var(--primary-color);
+}
+
+.acoes-section {
+    margin-bottom: 1.5rem;
+}
+
+.participantes-section h3 {
+    color: var(--text-primary);
+    margin-bottom: 1rem;
+}
+
+.participantes-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.participante-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+    background-color: var(--card-background);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    transition: box-shadow 0.3s;
+}
+
+.participante-card:hover {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.participante-info {
+    flex: 1;
+}
+
+.participante-info h4 {
+    margin-bottom: 0.5rem;
+    color: var(--text-primary);
+}
+
+.participante-details {
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    margin-bottom: 0.5rem;
+}
+
+.participante-details span {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+.participante-info small {
+    display: block;
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    margin-top: 0.25rem;
+}
+
+.participante-info small.obs {
+    font-style: italic;
+    color: var(--primary-color);
+}
+
+.participante-acoes {
+    display: flex;
+    gap: 0.5rem;
+}
+
+/* Relatórios Grid */
+.relatorios-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+/* Padrões Grid */
+.padroes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+}
+
+.text-secondary {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+.card-actions {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 1rem;
+}
+
+/* Responsive Pages */
+@media (max-width: 768px) {
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .custo-item {
+        grid-template-columns: 1fr;
+    }
+    
+    .participante-card {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+    }
+    
+    .participante-acoes {
+        width: 100%;
+    }
+    
+    .participante-acoes button {
+        flex: 1;
+    }
+}

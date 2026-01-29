@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sistema de Gerenciamento de Excursões - Lemetur">
+    <title>Dashboard - Lemetur</title>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Lemetur</h1>
+            <nav>
+                <a href="index.html" class="active">Dashboard</a>
+                <a href="clientes.html">Clientes</a>
+                <a href="excursoes.html">Excursões</a>
+                <a href="relatorios.html">Relatórios</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section id="dashboard">
+            <h2>Dashboard</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>Total de Clientes</h3>
+                    <p class="stat-number" id="total-clientes">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Excursões Ativas</h3>
+                    <p class="stat-number" id="excursoes-ativas">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Vagas Disponíveis</h3>
+                    <p class="stat-number" id="vagas-disponiveis">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Receita Mensal</h3>
+                    <p class="stat-number" id="receita-mensal">R$ 0,00</p>
+                </div>
+            </div>
+
+            <h2 style="margin-top: 3rem;">Excursões em Aberto</h2>
+            <div id="excursoes-aberto" class="excursoes-grid">
+                <div class="loading-spinner"></div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Lemetur</p>
+        </div>
+    </footer>
+
+    <script src="js/common.js"></script>
+    <script>
+        // Carregar estatísticas do dashboard
+        async function carregarDashboard() {
+            try {
+                const [clientes, excursoes] = await Promise.all([
+                    apiRequest('/clientes'),
+                    apiRequest('/excursoes')
+                ]);
+
+                document.getElementById('total-clientes').textContent = clientes.length;
+                document.getElementById('excursoes-ativas').textContent = excursoes.length;
+                
+                let vagasTotal = 0;
+                let receitaTotal = 0;
+                
+                excursoes.forEach(exc => {
+                    const participantes = exc.participantes?.length || 0;
+                    vagasTotal += (exc.minimo_pessoas - participantes);
+                    receitaTotal += (participantes * exc.preco_medio_pessoa);
+                });
+
+                document.getElementById('vagas-disponiveis').textContent = Math.max(0, vagasTotal);
+                document.getElementById('receita-mensal').textContent = formatCurrency(receitaTotal);
+                
+                // Carregar excursões em aberto
+                carregarExcursoesAberto(excursoes);
+            } catch (error) {
+                console.error('Erro ao carregar dashboard:', error);
+            }
+        }
+
+        // Carregar excursões em aberto (confirmadas ou planejadas)
+        function carregarExcursoesAberto(excursoes) {
+            const container = document.getElementById('excursoes-aberto');
+            
+            // Filtrar excursões em aberto (não concluídas ou canceladas)
+            const abertas = excursoes.filter(e => 
+                e.status !== 'concluida' && e.status !== 'cancelada'
+            );
+            
+            if (abertas.length === 0) {
+                container.innerHTML = '<p class="empty-message">Nenhuma excursão em aberto no momento.</p>';
+                return;
+            }
+            
+            const cards = abertas.map(exc => {
+                const dataInicio = exc.data_inicio ? formatDate(exc.data_inicio) : 'N/D';
+                const dataFim = exc.data_fim ? formatDate(exc.data_fim) : 'N/D';
+                const vagasOcupadas = exc.vagas_ocupadas || 0;
+                const vagasTotal = exc.vagas_total || exc.minimo_pessoas || 0;
+                const percentual = vagasTotal > 0 ? Math.round((vagasOcupadas / vagasTotal) * 100) : 0;
+                
+                let statusClass = 'status-planejada';
+                let statusText = exc.status || 'planejada';
+                
+                if (exc.status === 'confirmada') statusClass = 'status-confirmada';
+                if (exc.status === 'em_andamento') statusClass = 'status-andamento';
+                
+                return `
+                    <div class="excursao-card">
+                        <div class="excursao-header">
+                            <h3>${exc.nome}</h3>
+                            <span class="badge ${statusClass}">${statusText}</span>
+                        </div>
+                        <div class="excursao-info">
+                            <p><strong>📍 Destino:</strong> ${exc.destino || 'N/D'}</p>
+                            <p><strong>📅 Período:</strong> ${dataInicio} a ${dataFim}</p>
+                            <p><strong>👥 Vagas:</strong> ${vagasOcupadas}/${vagasTotal} (${percentual}%)</p>
+                            <p><strong>💵 Preço:</strong> ${formatCurrency(exc.preco_medio_pessoa || 0)}</p>
+                        </div>
+                        <div class="excursao-actions">
+                            <a href="excursoes.html" class="btn btn-primary btn-sm">Ver Detalhes</a>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            
+            container.innerHTML = cards;
+        }
+
+        // Carregar ao iniciar
+        carregarDashboard();
+    </script>
+</body>
+</html>

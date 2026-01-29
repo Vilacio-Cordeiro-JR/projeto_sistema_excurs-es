@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Excursões - Lemetur</title>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Lemetur</h1>
+            <nav>
+                <a href="index.html">Dashboard</a>
+                <a href="clientes.html">Clientes</a>
+                <a href="excursoes.html" class="active">Excursões</a>
+                <a href="relatorios.html">Relatórios</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section id="excursoes">
+            <h2>Gerenciar Excursões</h2>
+            <button class="btn btn-primary" id="btn-nova-excursao">+ Nova Excursão</button>
+            <div id="lista-excursoes">
+                <p class="loading">Carregando excursões...</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Lemetur - Sistema de Gerenciamento de Excursões</p>
+        </div>
+    </footer>
+
+    <!-- Modal Cadastro de Excursão -->
+    <div id="modal-excursao" class="modal">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h2>Cadastrar Nova Excursão</h2>
+                <span class="close" onclick="fecharModalExcursao()">&times;</span>
+            </div>
+            <form id="form-excursao" onsubmit="salvarExcursao(event)">
+                <h3 class="section-title">Informações Básicas</h3>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="excursao-nome">Nome da Excursão *</label>
+                        <input type="text" id="excursao-nome" name="nome" required placeholder="Ex: Excursão Holambra - Abril 2026">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="excursao-destino">Destino *</label>
+                        <input type="text" id="excursao-destino" name="destino" required placeholder="Ex: Holambra, SP">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="excursao-data-inicio">Data de Início *</label>
+                        <input type="date" id="excursao-data-inicio" name="data_inicio" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="excursao-data-fim">Data de Término *</label>
+                        <input type="date" id="excursao-data-fim" name="data_fim" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="excursao-minimo">Quantidade Mínima de Pessoas *</label>
+                        <input type="number" id="excursao-minimo" name="minimo_pessoas" required min="1" value="20" onchange="calcularCustoMedio()">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="excursao-lucro">Lucro por Pessoa (R$) *</label>
+                        <input type="number" id="excursao-lucro" name="lucro_pessoa" required min="0" step="0.01" value="50.00" onchange="calcularCustoMedio()">
+                    </div>
+                </div>
+
+                <h3 class="section-title">Custos por Cliente</h3>
+                <p class="section-subtitle">Custos que cada participante terá individualmente</p>
+                
+                <div id="custos-cliente-list"></div>
+                <button type="button" class="btn btn-secondary btn-sm" onclick="adicionarCustoCliente()">+ Adicionar Custo por Cliente</button>
+
+                <h3 class="section-title">Custos Abrangentes</h3>
+                <p class="section-subtitle">Custos fixos que serão divididos entre todos os participantes</p>
+                
+                <div id="custos-abrangentes-list"></div>
+                <button type="button" class="btn btn-secondary btn-sm" onclick="adicionarCustoAbrangente()">+ Adicionar Custo Abrangente</button>
+
+                <div class="custo-resumo">
+                    <h3 class="section-title">Resumo Financeiro</h3>
+                    <div class="resumo-grid">
+                        <div class="resumo-item">
+                            <span>Total Custos por Cliente:</span>
+                            <strong id="total-custos-cliente">R$ 0,00</strong>
+                        </div>
+                        <div class="resumo-item">
+                            <span>Total Custos Abrangentes:</span>
+                            <strong id="total-custos-abrangentes">R$ 0,00</strong>
+                        </div>
+                        <div class="resumo-item">
+                            <span>Custo Abrangente por Pessoa:</span>
+                            <strong id="custo-abrangente-pessoa">R$ 0,00</strong>
+                        </div>
+                        <div class="resumo-item">
+                            <span>Lucro por Pessoa:</span>
+                            <strong id="lucro-pessoa-display">R$ 0,00</strong>
+                        </div>
+                        <div class="resumo-item resumo-total">
+                            <span>Preço Final por Pessoa:</span>
+                            <strong id="preco-final-pessoa">R$ 0,00</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="fecharModalExcursao()">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Salvar Excursão</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/common.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/excursoes.js"></script>
+    <script src="js/excursao-form.js"></script>
+    <script src="js/excursao-gerenciar.js"></script>
+    <script>
+        // Carregar excursões ao abrir a página
+        document.addEventListener('DOMContentLoaded', function() {
+            loadExcursoes();
+            
+            // Configurar botão nova excursão
+            const btnNovaExcursao = document.getElementById('btn-nova-excursao');
+            if (btnNovaExcursao) {
+                btnNovaExcursao.addEventListener('click', abrirModalExcursao);
+            }
+        });
+    </script>
+</body>
+</html>
